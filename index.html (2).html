@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KërKids - La maison digitale de votre enfant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #FFF7E8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #E76F51;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #7A6A5F;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .choice-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 800px;
+        }
+
+        .choice-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            width: 300px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            text-decoration: none;
+            color: #332B26;
+            display: block;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .choice-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .choice-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .choice-desc {
+            color: #7A6A5F;
+            font-size: 0.9rem;
+        }
+
+        .school-card {
+            border: 3px solid #E76F51;
+        }
+
+        .parent-card {
+            border: 3px solid #2A9D8F;
+        }
+
+        .btn-school {
+            background: #E76F51;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 700;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-parent {
+            background: #2A9D8F;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 700;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #B8A99A;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">🏠 KërKids</div>
+    <p class="tagline">La maison digitale de votre enfant au Sénégal</p>
+    
+    <div class="choice-container">
+        <a href="dashboard.html" class="choice-card school-card">
+            <div class="choice-icon">🏫</div>
+            <div class="choice-title">Espace École</div>
+            <div class="choice-desc">Gérez votre école, vos classes et vos élèves</div>
+            <button class="btn-school">Accéder →</button>
+        </a>
+        
+        <a href="parent.html" class="choice-card parent-card">
+            <div class="choice-icon">👨‍👩‍👧</div>
+            <div class="choice-title">Espace Parent</div>
+            <div class="choice-desc">Suivez la journée de votre enfant en temps réel</div>
+            <button class="btn-parent">Accéder →</button>
+        </a>
+    </div>
+    
+    <div class="footer">
+        KërKids © 2026 · Dakar, Sénégal · Fait avec ❤️ pour nos enfants
+    </div>
+</body>
+</html>

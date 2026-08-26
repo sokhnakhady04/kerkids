@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KërKids - Paiements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: #FBF5EF;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        h1 {
+            color: #E76F51;
+            margin-bottom: 20px;
+        }
+        
+        .invoice-card {
+            background: #FFF3E0;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E76F51;
+            margin: 15px 0;
+        }
+        
+        .status {
+            background: #FFF1D6;
+            color: #B45F06;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .method {
+            background: white;
+            border: 2px solid #F0E4D7;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .method:hover {
+            border-color: #E76F51;
+            background: #FFF7E8;
+            transform: translateY(-3px);
+        }
+        
+        .pay-btn {
+            background: #E76F51;
+            color: white;
+            padding: 18px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .pay-btn:hover {
+            background: #D95F42;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 111, 81, 0.3);
+        }
+        
+        .success-message {
+            display: none;
+            background: #E7F4EF;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7A6A5F;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💳 Mes Paiements</h1>
+        
+        <div class="invoice-card">
+            <div>Facture du mois</div>
+            <div class="status">🟠 À payer</div>
+            <div style="font-weight: bold;">Frais de scolarité — Septembre 2026</div>
+            <div class="amount">150 000 FCFA</div>
+            <div style="color: #7A6A5F;">Date limite : 31 août 2026</div>
+        </div>
+        
+        <h3>Choisissez votre mode de paiement</h3>
+        <div class="payment-methods">
+            <div class="method" onclick="selectMethod('Wave')">
+                📱<br><strong>Wave</strong>
+            </div>
+            <div class="method" onclick="selectMethod('Orange Money')">
+                🟠<br><strong>Orange Money</strong>
+            </div>
+            <div class="method" onclick="selectMethod('Free Money')">
+                🔵<br><strong>Free Money</strong>
+            </div>
+            <div class="method" onclick="selectMethod('Carte bancaire')">
+                💳<br><strong>Carte bancaire</strong>
+            </div>
+        </div>
+        
+        <button class="pay-btn" onclick="processPayment()">
+            Payer maintenant
+        </button>
+        
+        <div class="success-message" id="successMessage">
+            <h2>Paiement effectué 🎉</h2>
+            <p style="font-size: 1.5rem; font-weight: bold; margin: 15px 0;">150 000 FCFA</p>
+            <p>25 août 2026 · 14:30</p>
+            <p style="margin-top: 10px;">Référence : KERK-2026-0892</p>
+            <button style="background: #2A9D8F; color: white; padding: 12px 25px; border-radius: 30px; border: none; margin-top: 15px; cursor: pointer;">
+                Voir mon reçu
+            </button>
+        </div>
+        
+        <a href="parent.html" class="back-link">← Retour à l'accueil</a>
+    </div>
+    
+    <script>
+        let selectedPaymentMethod = 'Wave';
+        
+        function selectMethod(method) {
+            selectedPaymentMethod = method;
+            alert('Méthode sélectionnée : ' + method);
+        }
+        
+        function processPayment() {
+            if (confirm('Confirmer le paiement de 150 000 FCFA via ' + selectedPaymentMethod + ' ?')) {
+                document.getElementById('successMessage').classList.add('show');
+                alert('Paiement réussi ! Un reçu vous sera envoyé par email.');
+            }
+        }
+    </script>
+</body>
+</html>
